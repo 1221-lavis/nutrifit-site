@@ -1,0 +1,140 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #66cc33;
+    padding: 10px 20px;
+    color: #000;
+    height: 75px;
+  }
+  
+  .menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .icon {
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    font-size: 20px;
+  }
+  
+  .menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .sobre {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 30px 40px;
+    margin-top: 70px;
+    flex-wrap: wrap;
+  }
+  
+  .info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .img-circular {
+    border-radius: 100%;
+    width: 150px;
+    height: 150px;
+    margin-top: -50px;
+    object-fit: cover;
+  }
+  
+  .card {
+    background-color: orange;
+    padding: 60px;
+    border-radius: 30px;
+    max-width: 500px;
+    min-height: 250px;
+    color: black;
+  }
+  
+  .card h1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 30px;
+    margin: 0 0 10px;
+  }
+  
+  .card p {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  
+  .foto-nutri img {
+    height: 450px;
+    border-radius: 10px;
+    max-width: 100%;
+  }
+  
+  @media (max-width: 768px) {
+    .menu {
+      display: none;
+      flex-direction: column;
+      background-color: #66cc33;
+      position: absolute;
+      top: 60px;
+      left: 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  
+    .menu.ativo {
+      display: flex;
+    }
+  
+    .sobre {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .info {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .card {
+      padding: 30px;
+    }
+    .menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+  }
+
+  .menu a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .menu a:hover {
+    text-decoration: underline;
+  }
+  

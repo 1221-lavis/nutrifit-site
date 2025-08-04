@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Pacientes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: white;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #7ac943;
+      padding: 10px 30px;
+      height: 60px;
+    }
+
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: black;
+      
+      font-size: 18px;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      display: none;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: white;
+    }
+
+    main {
+      display: flex;
+      height: calc(100% - 60px);
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .pacientes-lista {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .paciente {
+      background-color: #7ac943;
+      padding: 20px;
+      border: 1px solid black;
+      border-radius: 5px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .paciente:hover {
+      background-color: #6bb137;
+    }
+
+    .paciente::before {
+      content: url('https://img.icons8.com/ios-filled/24/user.png');
+      margin-right: 10px;
+    }
+
+    .paciente::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background-color: white;
+      border-radius: 50%;
+    }
+
+    .detalhes {
+      width: 50%;
+      background-color: #f58220;
+      padding: 30px;
+      border-radius: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+    }
+
+    .foto-paciente {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .detalhes p {
+      margin: 10px 0;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+      }
+
+      .pacientes-lista,
+      .detalhes {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="lista-pacientes.html">Lista de Pacientes</a>
+      <a href="novo-cadastro.html">Novo Cadastro</a>
+    </nav>
+    <div class="profile">
+      <span>Olá, Márcia</span>
+      <img src="https://img.icons8.com/ios-filled/50/user.png" alt="User Icon">
+    </div>
+  </header>
+
+  <main>
+    <section class="pacientes-lista">
+      <div class="paciente" onclick="mostrarDetalhes(0)">Alana De Carvalho Siqueira</div>
+      <div class="paciente" onclick="mostrarDetalhes(1)">Carlos Eduardo Dos Santos</div>
+      <div class="paciente" onclick="mostrarDetalhes(2)">Fabiana Teodoro Neves</div>
+      <div class="paciente" onclick="mostrarDetalhes(3)">Maria Carolina Duarte</div>
+      <div class="paciente" onclick="mostrarDetalhes(4)">Cassiano Almeida Ferraz Silva</div>
+      <div class="paciente" onclick="mostrarDetalhes(5)">Larissa Fernandes Lopes</div>
+      <div class="paciente" onclick="mostrarDetalhes(6)">Thiago Menezes Rocha</div>
+    </section>
+
+    <section class="detalhes">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" class="foto-paciente" alt="Foto da Paciente">
+      <p><strong>Nome:</strong> <span id="nome">Alana De Carvalho Siqueira</span></p>
+      <p><strong>Idade:</strong> <span id="idade">24</span></p>
+      <p><strong>Peso:</strong> <span id="peso">62 Kg</span> &nbsp;&nbsp;&nbsp; <strong>Altura:</strong> <span id="altura">1,63 M</span></p>
+      <p><strong>Objetivo:</strong></p>
+      <p id="objetivo">Principal objetivo é se manter em forma, com uma alimentação saudável, dieta.</p>
+    </section>
+  </main>
+
+  <script>
+    const pacientes = [
+      {
+        nome: "Alana De Carvalho Siqueira",
+        idade: 24,
+        peso: "62 Kg",
+        altura: "1,63 M",
+        objetivo: "Principal objetivo é se manter em forma, com uma alimentação saudável, dieta.",
+        foto: "https://randomuser.me/api/portraits/women/44.jpg"
+      },
+      {
+        nome: "Carlos Eduardo Dos Santos",
+        idade: 30,
+        peso: "85 Kg",
+        altura: "1,75 M",
+        objetivo: "Ganhar massa muscular.",
+        foto: "https://randomuser.me/api/portraits/men/32.jpg"
+      },
+      {
+        nome: "Fabiana Teodoro Neves",
+        idade: 28,
+        peso: "70 Kg",
+        altura: "1,68 M",
+        objetivo: "Perder peso e manter hábitos saudáveis.",
+        foto: "https://randomuser.me/api/portraits/women/21.jpg"
+      },
+      {
+        nome: "Maria Carolina Duarte",
+        idade: 26,
+        peso: "60 Kg",
+        altura: "1,60 M",
+        objetivo: "Ter mais energia e disposição.",
+        foto: "https://randomuser.me/api/portraits/women/50.jpg"
+      },
+      {
+        nome: "Cassiano Almeida Ferraz Silva",
+        idade: 35,
+        peso: "90 Kg",
+        altura: "1,80 M",
+        objetivo: "Reduzir colesterol e melhorar condicionamento físico.",
+        foto: "https://randomuser.me/api/portraits/men/51.jpg"
+      },
+      {
+        nome: "Larissa Fernandes Lopes",
+        idade: 22,
+        peso: "55 Kg",
+        altura: "1,65 M",
+        objetivo: "Aumentar disposição e manter rotina de treinos.",
+        foto: "https://randomuser.me/api/portraits/women/65.jpg"
+      },
+      {
+        nome: "Thiago Menezes Rocha",
+        idade: 27,
+        peso: "78 Kg",
+        altura: "1,72 M",
+        objetivo: "Definir musculatura e controlar estresse.",
+        foto: "https://randomuser.me/api/portraits/men/47.jpg"
+      }
+    ];
+
+    function mostrarDetalhes(index) {
+      const paciente = pacientes[index];
+      document.getElementById("nome").textContent = paciente.nome;
+      document.getElementById("idade").textContent = paciente.idade;
+      document.getElementById("peso").textContent = paciente.peso;
+      document.getElementById("altura").textContent = paciente.altura;
+      document.getElementById("objetivo").textContent = paciente.objetivo;
+      document.querySelector(".foto-paciente").src = paciente.foto;
+    }
+  </script>
+</body>
+</html>

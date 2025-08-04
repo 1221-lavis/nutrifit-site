@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - NutriFit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      background-color: #f58220; /* Laranja */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header {
+      background-color: #73c61f; /* Verde */
+      height: 70px;
+      width: 100%;
+    }
+    .footer {
+      background-color: #73c61f; /* Verde */
+      height: 48px;
+      width: 100%;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .login-box {
+      background-color: #f58220;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .logo-area {
+      position: absolute;
+      top: 60px;
+      right: 60px;
+      background-color: white;
+      border-radius: 100%;
+      padding: 10px;
+    }
+
+    .logo {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .user-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .facebook-btn, .google-btn {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    .facebook-btn:hover {
+      background-color: #e9ebf5;
+    }
+
+    .google-btn:hover {
+      background-color: #e6f0fe;
+    }
+
+    .facebook-btn {
+      color: #3b5998;
+    }
+
+    .google-btn {
+      color: #4285f4;
+    }
+
+    .icon {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .divider {
+      width: 100%;
+      text-align: center;
+      margin: 15px 0;
+      position: relative;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      height: 1px;
+      width: 40%;
+      background-color: #999;
+      position: absolute;
+      top: 50%;
+    }
+
+    .divider::before {
+      left: 0;
+    }
+
+    .divider::after {
+      right: 0;
+    }
+
+    .divider span {
+      background-color: #f58220;
+      padding: 0 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: black;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <!-- Cabeçalho verde -->
+  </header>
+
+  <main class="main-content">
+    <div class="logo-area">
+      <img src="logo.png" alt="Logo NutriFit" class="logo" />
+    </div>
+
+    <div class="login-box">
+      <div class="user-icon">👤</div>
+
+      <button class="facebook-btn"> 
+        <span class="icon">f</span> Prefere entrar com Facebook?
+      </button>
+
+      <button class="google-btn">
+        <span class="icon">G</span> Login com Google
+      </button>
+
+      <div class="divider"><span>ou</span></div>
+
+      <input type="text" placeholder="Nome de usuário" />
+      <input type="password" placeholder="Senha" />
+
+      <button class="login-btn">Login</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <!-- Rodapé verde -->
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginButton = document.querySelector(".login-btn");
+      const facebookButton = document.querySelector(".facebook-btn");
+      const googleButton = document.querySelector(".google-btn");
+
+      loginButton.addEventListener("click", () => {
+        const username = document.querySelector('input[type="text"]').value.trim();
+        const password = document.querySelector('input[type="password"]').value.trim();
+
+        if (!username || !password) {
+          alert("Por favor, preencha todos os campos.");
+        } else {
+          alert(`Bem-vindo, ${username}!`);
+          // Redireciona para a página inicial (index.html)
+          window.location.href = "index.html";
+        }
+      });
+
+      facebookButton.addEventListener("click", () => {
+        alert("Login com Facebook ainda não está disponível.");
+      });
+
+      googleButton.addEventListener("click", () => {
+        alert("Login com Google ainda não está disponível.");
+      });
+    });
+  </script>
+</body>
+</html>

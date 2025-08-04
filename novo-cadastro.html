@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Pacientes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #7ac943;
+      padding: 10px 20px;
+      height: 60px;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      margin-right: 15px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li a {
+      text-decoration: none;
+      color: black;
+      font-size: 18px;
+    }
+
+    .perfil {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon {
+      background: #fff;
+      border-radius: 50%;
+      padding: 5px;
+      font-size: 20px;
+    }
+
+    .form-container {
+      display: flex;
+      background-color: #f4f4f4;
+      padding: 20px;
+      justify-content: center;
+    }
+
+    .foto-imc {
+      background-color: orange;
+      padding: 20px;
+      border-radius: 5px;
+      width: 300px;
+    }
+
+    .foto {
+      background-color: white;
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto;
+    }
+
+    .imc-box {
+      background-color: white;
+      border-radius: 20px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .imc-box input {
+      width: 80%;
+      margin: 5px 0;
+    }
+
+    .resultado {
+      width: 100%;
+      height: 30px;
+      background-color: lightgray;
+      border-radius: 10px;
+    }
+
+    .legenda p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .legenda span {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    .vermelho {
+      background: red;
+    }
+
+    .laranja {
+      background: orange;
+      border: 2px solid black;
+    }
+
+    .verde {
+      background: limegreen;
+    }
+
+    .amarelo {
+      background: yellow;
+    }
+
+    .formulario {
+      flex: 1;
+      background-color: orange;
+      padding: 20px;
+      margin-left: 20px;
+      border-radius: 5px;
+    }
+
+    .formulario input,
+    .formulario textarea {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
+    #salvar-btn {
+      background-color: #7ac943;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #salvar-btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="lista-pacientes.html">Lista de Pacientes</a></li>
+        <li><a href="novo-cadastro.html">Novo Cadastro</a></li>
+      </ul>
+      <div class="perfil">
+        Olá, Márcia <span class="icon">&#128100;</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-container">
+      <div class="foto-imc">
+        <div class="foto"></div>
+        <div class="imc-box">
+          <p><strong>IMC do Paciente</strong></p>
+          <label>Peso:<input type="number" id="peso" step="0.1" /></label><br />
+          <label>Altura:<input type="number" id="altura" step="0.01" /></label><br />
+          <p>Resultado:</p>
+          <div class="resultado" id="resultado">Aguardando cálculo...</div>
+        </div>
+        <div class="legenda">
+          <p><span class="vermelho"></span> Obeso</p>
+          <p><span class="laranja"></span> Acima do Peso</p>
+          <p><span class="verde"></span> Peso Ideal</p>
+          <p><span class="amarelo"></span> Abaixo do Peso</p>
+        </div>
+      </div>
+
+      <form class="formulario">
+        <input type="text" placeholder="Nome Completo" />
+        <input type="email" placeholder="Email de Contato" />
+        <input type="text" placeholder="Endereço" />
+
+        <div class="row">
+          <input type="text" placeholder="Número de Telefone" />
+          <input type="text" placeholder="Peso Inicial" />
+          <input type="text" placeholder="Altura Inicial" />
+        </div>
+
+        <textarea placeholder="Alguma Observação"></textarea>
+        <button type="button" id="salvar-btn">Salvar Cadastro</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const pesoInput = document.getElementById("peso");
+      const alturaInput = document.getElementById("altura");
+      const resultadoDiv = document.getElementById("resultado");
+
+      const form = document.querySelector(".formulario");
+      const salvarBtn = document.getElementById("salvar-btn");
+
+      function calcularIMC() {
+        const peso = parseFloat(pesoInput.value);
+        const altura = parseFloat(alturaInput.value);
+
+        // Verifica se os valores são válidos
+        if (isNaN(peso) || isNaN(altura) || altura === 0) {
+          resultadoDiv.textContent = "Preencha os campos corretamente";
+          resultadoDiv.style.backgroundColor = "lightgray";
+          return;
+        }
+
+        // Calcula o IMC
+        const imc = peso / (altura * altura);
+        let classificacao = "";
+        let cor = "";
+
+        // Classificação do IMC
+        if (imc < 18.5) {
+          classificacao = "Abaixo do Peso";
+          cor = "yellow";
+        } else if (imc < 25) {
+          classificacao = "Peso Ideal";
+          cor = "limegreen";
+        } else if (imc < 30) {
+          classificacao = "Acima do Peso";
+          cor = "orange";
+        } else {
+          classificacao = "Obeso";
+          cor = "red";
+        }
+
+        // Exibe o resultado
+        resultadoDiv.textContent = `IMC: ${imc.toFixed(2)} (${classificacao})`;
+        resultadoDiv.style.backgroundColor = cor;
+        resultadoDiv.style.color = (cor === "yellow") ? "black" : "white";
+        resultadoDiv.style.textAlign = "center";
+        resultadoDiv.style.padding = "5px";
+      }
+
+      pesoInput.addEventListener("input", calcularIMC);
+      alturaInput.addEventListener("input", calcularIMC);
+
+      salvarBtn.addEventListener("click", function () {
+        const inputs = form.querySelectorAll("input, textarea");
+        const dados = {};
+
+        inputs.forEach(input => {
+          dados[input.placeholder] = input.value;
+        });
+
+        localStorage.setItem("cadastroPaciente", JSON.stringify(dados));
+        alert("Cadastro salvo com sucesso!");
+      });
+    });
+  </script>
+</body>
+
+</html>

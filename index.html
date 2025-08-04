@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página da Nutricionista</title>
+  <style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+  }
+  
+  nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #7ac943;
+  padding: 10px 20px;
+  color: #000;
+  height: 60px;
+  font-size: 18px; /* ADICIONADO */
+}
+  
+  .menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .icon {
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    font-size: 20px;
+  }
+  
+  .menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .sobre {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 30px 40px;
+    margin-top: 70px;
+    flex-wrap: wrap;
+  }
+  
+  .info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .img-circular {
+    border-radius: 100%;
+    width: 150px;
+    height: 150px;
+    margin-top: -50px;
+    object-fit: cover;
+  }
+  
+  .card {
+    background-color: orange;
+    padding: 60px;
+    border-radius: 30px;
+    max-width: 500px;
+    min-height: 250px;
+    color: black;
+  }
+  
+  .card h1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 30px;
+    margin: 0 0 10px;
+  }
+  
+  .card p {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  
+  .foto-nutri img {
+    height: 450px;
+    border-radius: 10px;
+    max-width: 100%;
+  }
+  
+  @media (max-width: 768px) {
+    .menu {
+      display: none;
+      flex-direction: column;
+      background-color: #66cc33;
+      position: absolute;
+      top: 60px;
+      left: 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  
+    .menu.ativo {
+      display: flex;
+    }
+  
+    .sobre {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .info {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .card {
+      padding: 30px;
+    }
+    .menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+  }
+
+  .menu a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .menu a:hover {
+    text-decoration: underline;
+  }
+  
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="menu-icon">&#x22EE;</div>
+      <ul class="menu">
+        <li><a href="#">Início</a></li>
+        <li><a href="lista-pacientes.html">Lista de Pacientes</a></li>
+        <li><a href="novo-cadastro.html">Novo Cadastro</a></li>
+      </ul>
+      <div class="perfil">
+        Olá, Márcia <span class="icon">&#128100;</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="sobre">
+    <section class="info">
+      <img src="logo.png" class="img-circular" alt="Frutas">
+      <div class="card">
+        <h1>Márcia Castro</h1>
+        <p>
+          Sou Márcia, tenho 28 anos, sou uma nutricionista focada em promover saúde com equilíbrio e acolhimento.
+          Acredito em uma alimentação possível, sem extremismos, respeitando sua rotina e individualidade. Juntos,
+          podemos construir uma relação mais leve e consciente com a comida.
+        </p>
+      </div>
+    </section>
+    <div class="foto-nutri">
+      <img src="nutricionista.png" alt="Nutricionista de Jaleco">
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
